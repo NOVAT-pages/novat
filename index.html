@@ -1,251 +1,609 @@
-
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wikipedia - La enciclopedia libre</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#060607">
+  <meta name="description" content="NOVAT — Soluciones digitales: tarjetas NFC, códigos QR personalizados, páginas web e inteligencia artificial. Tu futuro está en tu mente.">
+  <title>NOVAT | Tu futuro está en tu mente</title>
 
-<style>
-* {
-    box-sizing: border-box;
-}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-body {
-    margin: 0;
-    padding: 35px 20px;
-    font-family: Arial, Helvetica, sans-serif;
-    color: #202122;
-    background: #fff;
-}
-
-main {
-    max-width: 1000px;
-    margin: auto;
-}
-
-.logo {
-    text-align: center;
-    margin-bottom: 35px;
-}
-
-.logo img {
-    width: 120px;
-    height: auto;
-}
-
-.logo h1 {
-    font-family: Georgia, serif;
-    font-weight: normal;
-    font-size: 30px;
-    margin: 5px 0;
-}
-
-.logo p {
-    margin: 0;
-    color: #54595d;
-    font-family: Georgia, serif;
-}
-
-.languages {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    grid-template-rows: repeat(3, 75px);
-    align-items: center;
-    justify-items: center;
-    max-width: 650px;
-    margin: auto;
-    position: relative;
-}
-
-.language {
-    text-decoration: none;
-    text-align: center;
-    padding: 10px;
-    min-width: 150px;
-    color: #36c;
-}
-
-.language:hover {
-    background: #f8f9fa;
-}
-
-.language strong {
-    display: block;
-    font-size: 16px;
-    margin-bottom: 5px;
-}
-
-.language small {
-    color: #54595d;
-    font-size: 12px;
-}
-
-.es { grid-column: 1; grid-row: 2; }
-.en { grid-column: 3; grid-row: 2; }
-.ja { grid-column: 2; grid-row: 1; }
-.de { grid-column: 1; grid-row: 1; }
-.ru { grid-column: 3; grid-row: 1; }
-.fr { grid-column: 1; grid-row: 3; }
-.zh { grid-column: 3; grid-row: 3; }
-.it { grid-column: 2; grid-row: 3; }
-.fa { grid-column: 2; grid-row: 1; transform: translateY(55px); }
-.pl { grid-column: 2; grid-row: 2; transform: translateY(55px); }
-
-.search {
-    max-width: 450px;
-    margin: 40px auto;
-    display: flex;
-    height: 45px;
-}
-
-.search input {
-    flex: 1;
-    min-width: 0;
-    border: 1px solid #a2a9b1;
-    padding: 10px;
-    font-size: 15px;
-}
-
-.search button {
-    border: none;
-    background: #36c;
-    color: white;
-    padding: 0 22px;
-    cursor: pointer;
-    font-size: 14px;
-}
-
-.search button:hover {
-    background: #233566;
-}
-
-.more {
-    text-align: center;
-    color: #54595d;
-    margin-top: 35px;
-}
-
-.more a {
-    color: #36c;
-    text-decoration: none;
-}
-
-footer {
-    border-top: 1px solid #c8ccd1;
-    margin-top: 50px;
-    padding-top: 20px;
-    text-align: center;
-    color: #54595d;
-    font-size: 13px;
-}
-
-@media(max-width: 600px) {
-    body {
-        padding: 25px 10px;
-    }
-
-    .languages {
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: auto;
-        gap: 8px;
-    }
-
-    .language {
-        grid-column: auto;
-        grid-row: auto;
-        transform: none;
-        min-width: 0;
-    }
-
-    .search {
-        margin-top: 30px;
-    }
-}
-</style>
+  <link rel="stylesheet" href="novat-mejoras.css">
 </head>
 
 <body>
-<main>
 
-<header class="logo">
-    <img src="https://www.wikipedia.org/portal/wikipedia.org/assets/img/Wikipedia-logo-v2.png"
-         alt="Wikipedia">
-    <h1>Wikipedia</h1>
-    <p>La enciclopedia libre</p>
-</header>
+  <header id="siteHeader">
+    <div class="header-inner">
 
-<nav class="languages" aria-label="Idiomas principales">
+      <button class="brand" type="button" onclick="showView('home')" aria-label="Ir al inicio">
+        <img class="brand-mark" src="Novatpg.png" alt="Logo NOVAT">
+        <img class="brand-word" src="novat8.png" alt="NOVAT">
+      </button>
 
-<a class="language es" href="https://es.wikipedia.org/">
-    <strong>Español</strong>
-    <small>2.155.000+ artículos</small>
-</a>
+      <button class="menu-toggle" type="button" onclick="toggleMenu()" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
 
-<a class="language en" href="https://en.wikipedia.org/">
-    <strong>English</strong>
-    <small>7,275,000+ articles</small>
-</a>
+      <nav id="mainNav" aria-label="Navegación principal">
+        <button type="button" data-view="home" onclick="showView('home')">INICIO</button>
+        <button type="button" data-view="nfc" onclick="showView('nfc')">NFC</button>
+        <button type="button" data-view="qr" onclick="showView('qr')">CÓDIGOS QR</button>
+        <button type="button" data-view="web" onclick="showView('web')">PÁGINAS WEB</button>
+        <button type="button" data-view="ia" onclick="showView('ia')">IA</button>
+        <a href="https://novat-pages.github.io/Presentation.novat/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="mobile-about-link">
+          Contáctanos
+        </a>
+      </nav>
 
-<a class="language ja" href="https://ja.wikipedia.org/">
-    <strong>日本語</strong>
-    <small>1,532,000+ 記事</small>
-</a>
+    </div>
+  </header>
 
-<a class="language de" href="https://de.wikipedia.org/">
-    <strong>Deutsch</strong>
-    <small>3.171.000+ Artikel</small>
-</a>
+  <main id="main">
 
-<a class="language ru" href="https://ru.wikipedia.org/">
-    <strong>Русский</strong>
-    <small>2 134 000+ статей</small>
-</a>
+    <!-- INICIO -->
 
-<a class="language fr" href="https://fr.wikipedia.org/">
-    <strong>Français</strong>
-    <small>2 793 000+ articles</small>
-</a>
+    <section class="view active" id="home">
 
-<a class="language zh" href="https://zh.wikipedia.org/">
-    <strong>中文</strong>
-    <small>1,569,000+ 条目</small>
-</a>
+      <div class="hero">
+        <div class="hero-mark">
+          <img class="hero-logo" src="Novatpg.png" alt="NOVAT">
+        </div>
+        <h1><img class="hero-word" src="novat8.png" alt="NOVAT"></h1>
+        <p class="hero-slogan">TU FUTURO ESTÁ EN TU MENTE.</p>
+        <p class="hero-description">
+          Soluciones digitales para llevar tus ideas y proyectos
+          al siguiente nivel.
+        </p>
+      </div>
 
-<a class="language it" href="https://it.wikipedia.org/">
-    <strong>Italiano</strong>
-    <small>1.999.000+ voci</small>
-</a>
+      <div class="category-grid">
 
-<a class="language fa" href="https://fa.wikipedia.org/">
-    <strong>فارسی</strong>
-    <small>۱٬۱۲۲٬۰۰۰+ مقاله</small>
-</a>
+        <!-- NFC: LA FOTO DE PORTADA ESTÁ AQUÍ -->
 
-<a class="language pl" href="https://pl.wikipedia.org/">
-    <strong>Polski</strong>
-    <small>1 717 000+ haseł</small>
-</a>
+        <button class="category-card nfc-category-card" type="button" onclick="showView('nfc')">
+          <div class="category-card-image">
+            <img src="NFC.jpg" alt="Productos y tarjetas NFC de NOVAT">
+          </div>
+          <div class="category-card-content">
+            <div class="category-icon" aria-hidden="true">◈</div>
+            <h3>NFC</h3>
+            <p>Tarjetas inteligentes para conectar tu negocio.</p>
+          </div>
+        </button>
 
-</nav>
+        <!-- QR -->
 
-<form class="search" action="https://www.wikipedia.org/search-redirect.php">
-    <input type="hidden" name="family" value="wikipedia">
-    <input type="search" name="search" placeholder="Buscar en Wikipedia..." required>
-    <button type="submit">Buscar</button>
-</form>
+        <button class="category-card qr-category-card" type="button" onclick="showView('qr')">
+          <div class="category-card-image">
+            <img src="Qrpage.png" alt="Soluciones QR de NOVAT">
+          </div>
+          <div class="category-card-content">
+            <div class="category-icon" aria-hidden="true">▦</div>
+            <h3>CÓDIGOS QR</h3>
+            <p>Facilita el acceso a información y servicios mediante códigos QR.</p>
+          </div>
+        </button>
 
-<div class="more">
-    <p>Wikipedia está disponible en cientos de idiomas.</p>
-    <a href="https://www.wikipedia.org/">Explorar todos los idiomas</a>
-</div>
+        <!-- PÁGINAS WEB -->
 
-<footer>
-    Wikipedia es una enciclopedia libre creada por voluntarios.
-    <br><br>
-    Wikimedia Foundation
-</footer>
+        <button class="category-card web-category-card" type="button" onclick="showView('web')">
+          <div class="category-card-image">
+            <img src="pg.png" alt="Páginas web personalizadas">
+          </div>
+          <div class="category-card-content">
+            <div class="category-icon" aria-hidden="true">⌘</div>
+            <h3>PÁGINAS WEB</h3>
+            <p>Diseñamos páginas adaptadas a las necesidades de tu negocio.</p>
+          </div>
+        </button>
 
-</main>
+        <!-- INTELIGENCIA ARTIFICIAL -->
+
+        <button class="category-card ia-category-card" type="button" onclick="showView('ia')">
+          <div class="category-card-image">
+            <img src="ia.png" alt="Inteligencia artificial de NOVAT">
+          </div>
+          <div class="category-card-content">
+            <div class="category-icon" aria-hidden="true">✧</div>
+            <h3>INTELIGENCIA ARTIFICIAL</h3>
+            <p>Soluciones tecnológicas impulsadas por inteligencia artificial.</p>
+          </div>
+        </button>
+
+        <a class="category-card about-card"
+           href="https://novat-pages.github.io/Presentation.novat/"
+           target="_blank"
+           rel="noopener noreferrer">
+          <div class="category-icon" aria-hidden="true">◉</div>
+          <h3>Contáctanos</h3>
+        </a>
+
+      </div>
+    </section>
+
+
+    <!-- CATÁLOGO NFC -->
+
+    <section class="view" id="nfc">
+
+      <div class="page-heading">
+        <p class="eyebrow">TECNOLOGÍA NFC</p>
+        <h1>SOLUCIONES NFC</h1>
+        <p>
+          Conecta tu negocio con tarjetas inteligentes.
+          Soluciones prácticas para facilitar la interacción con tus clientes.
+        </p>
+        <button class="back-button" type="button" onclick="showView('home')">
+          ← VOLVER AL INICIO
+        </button>
+      </div>
+
+      <!-- IMPORTANTE:
+           NFC.jpg NO SE REPITE AQUÍ.
+           El catálogo comienza directamente con los productos. -->
+
+      <div class="products-grid">
+
+        <!-- PRODUCTO 1 -->
+
+        <article class="product-card">
+          <div class="product-image">
+            <img src="NFC3.jpg" alt="Tarjeta de reseñas NFC acrílica con QR">
+          </div>
+          <div class="product-info">
+            <h3>Tarjeta de reseñas NFC acrílica + QR</h3>
+            <p class="product-description">
+              Clásica tarjeta NFC acrílica con chip NTAG215 + QR.
+              Se entrega programada con su sección de reseñas de Google Maps,
+              ideal para mesas lisas.
+            </p>
+            <div class="product-prices">
+              <span class="old-price">$40.000</span>
+              <span class="current-price">$21.990</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCTO 2 -->
+
+        <article class="product-card">
+          <div class="product-image">
+            <img src="NFC5.jpg" alt="Tarjeta NFC acrílica adhesiva con QR">
+          </div>
+          <div class="product-info">
+            <h3>Tarjeta de reseñas NFC acrílica adhesiva + QR</h3>
+            <p class="product-description">
+              Tarjeta NFC NTAG215 + QR plana y adhesiva. Se entrega programada
+              con la sección de reseñas de su negocio, tanto el NFC como el QR.
+              Al ser adhesiva se puede pegar tanto en mesones como en paredes.
+              Ideal para superficies lisas.
+            </p>
+            <div class="product-prices">
+              <span class="old-price">$25.000</span>
+              <span class="current-price">$14.990</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCTO 3 -->
+
+        <article class="product-card">
+          <div class="product-image">
+            <img src="NFC2.jpg" alt="Tarjeta de reseñas NFC plástica adhesiva">
+          </div>
+          <div class="product-info">
+            <h3>Tarjeta de reseñas NFC plástica adhesiva</h3>
+            <p class="product-description">
+              Tarjeta NFC NTAG213 ideal para superficies lisas o con ligeras
+              adulteraciones. Al ser plástica es ligeramente más moldeable.
+            </p>
+            <div class="product-prices">
+              <span class="old-price">$25.000</span>
+              <span class="current-price">$12.990</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCTO 4 -->
+
+        <article class="product-card">
+          <div class="product-image">
+            <img src="NFC4.jpg" alt="Tarjeta NFC tamaño tarjeta convencional">
+          </div>
+          <div class="product-info">
+            <h3>Tarjeta de reseñas NFC tamaño tarjeta</h3>
+            <p class="product-description">
+              Tarjeta NFC NTAG215 tamaño tarjeta convencional.
+              Ideal para mesas en restaurantes, escritorios o exposiciones de negocio.
+            </p>
+            <div class="product-prices">
+              <span class="old-price">$16.990</span>
+              <span class="current-price">$9.990</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCTO 5 -->
+
+        <article class="product-card">
+          <div class="product-image">
+            <img src="NFC6.jpg" alt="Tarjeta NFC negra para billetera">
+          </div>
+          <div class="product-info">
+            <h3>Tarjeta NFC negra de billetera</h3>
+            <p class="product-description">
+              Tarjeta NFC NTAG215 ideal para llevar en billetera, capaz de
+              almacenar información digital. Ideal para usar como tarjeta
+              de información personal, guardar ubicaciones, texto, etc.
+            </p>
+            <div class="product-prices">
+              <span class="old-price">$16.990</span>
+              <span class="current-price">$9.990</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- CÓDIGOS QR -->
+
+    <section class="view" id="qr">
+
+      <div class="page-heading">
+        <p class="eyebrow">ACCESO RÁPIDO</p>
+        <h1>SOLUCIONES QR</h1>
+        <p>
+          Simplifica la manera en que tus clientes acceden a la información
+          de tu negocio.
+        </p>
+        <button class="back-button" type="button" onclick="showView('home')">
+          ← VOLVER AL INICIO
+        </button>
+      </div>
+
+      <div class="simple-section">
+
+        <div class="info-panel qr-panel">
+          <div class="qr-product-image">
+            <img src="Qrpg.png" alt="Código QR personalizado de NOVAT">
+          </div>
+
+          <div class="qr-content">
+            <h2>Códigos QR personalizados</h2>
+
+            <p>
+              Diseñamos códigos QR únicos y adaptados a la identidad visual
+              de tu negocio. Personalizamos cada detalle para que tu QR
+              no sea solamente funcional, sino también parte de tu marca.
+            </p>
+
+            <ul class="qr-features">
+              <li>Colores completamente personalizados.</li>
+              <li>Degradados y efectos difuminados.</li>
+              <li>Incorporación de tu logo en el centro.</li>
+              <li>Enlace o dirección de destino a tu elección.</li>
+              <li>Entrega digital en formato PNG.</li>
+            </ul>
+
+            <div class="qr-price">
+              <span class="qr-old-price">$10.000</span>
+              <span class="qr-current-price">$4.990</span>
+            </div>
+
+            <div class="qr-nfc-offer">
+              <h3>¿Quieres llevarlo más allá?</h3>
+              <p>
+                También podemos incorporar un chip NFC a tu solución QR,
+                permitiendo que tus clientes accedan a tu contenido
+                mediante un escaneo o acercando su dispositivo.
+              </p>
+              <strong>$5.990</strong>
+              <span>Instalación de chip NFC adicional.</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- PÁGINAS WEB -->
+
+    <section class="view" id="web">
+
+      <div class="page-heading">
+        <span class="eyebrow">SOLUCIONES DIGITALES</span>
+        <h1>PÁGINAS WEB PERSONALIZADAS</h1>
+        <p>
+          Creamos páginas web adaptadas a tus ideas, necesidades y objetivos.
+          Cada proyecto se desarrolla según lo que quieras transmitir o mostrar.
+        </p>
+        <button class="back-button" type="button" onclick="showView('home')">
+          ← VOLVER
+        </button>
+      </div>
+
+      <div class="simple-section web-section">
+
+        <div class="info-panel web-panel">
+
+          <div class="web-showcase">
+            <div class="web-window">
+              <div class="web-window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="web-example-image">
+                <img src="web.png" alt="Ejemplo de página web desarrollada por NOVAT">
+              </div>
+            </div>
+
+            <a
+              href="https://novat-pages.github.io/Ejemplo/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="web-example-button">
+              VER EJEMPLO
+            </a>
+          </div>
+
+          <div class="web-body">
+
+            <section class="web-block">
+              <h2>Una página, infinitas posibilidades</h2>
+
+              <p>
+                En NOVAT desarrollamos páginas web personalizadas según lo que
+                necesites. No trabajamos con un único formato: podemos crear
+                desde páginas informativas sencillas hasta presentaciones
+                digitales con diferentes apartados, diseños y funcionalidades.
+              </p>
+
+              <ul class="web-features">
+                <li>Páginas de presentación para negocios y emprendimientos.</li>
+                <li>Páginas de información personal, perfiles y portafolios.</li>
+                <li>Menús digitales y catálogos informativos.</li>
+                <li>Páginas informativas sobre proyectos, servicios o productos.</li>
+                <li>Presentaciones digitales con contenido y diseño a elección.</li>
+                <li>Otras ideas y propuestas que podamos desarrollar según tus necesidades.</li>
+              </ul>
+            </section>
+
+            <section class="web-block">
+              <h2>¿Cómo desarrollamos tu página?</h2>
+
+              <p>
+                Trabajamos principalmente con HTML y CSS, tecnologías que nos
+                permiten construir la estructura y el diseño visual de cada
+                página. Cuando el proyecto lo requiere, también incorporamos
+                JavaScript para añadir interacciones y funcionalidades.
+              </p>
+
+              <p>
+                Podemos personalizar colores, tipografías, imágenes, secciones,
+                botones, enlaces, animaciones y otros elementos para conseguir
+                un resultado acorde con lo que tienes en mente.
+              </p>
+            </section>
+
+            <div class="web-columns">
+
+              <section class="web-block web-block--card">
+                <h2>Precios y desarrollo</h2>
+
+                <p>
+                  El precio inicial de una página web es de $19.990.
+                  El valor final puede aumentar dependiendo de la cantidad
+                  de secciones, elementos, personalizaciones y funcionalidades
+                  que requiera el proyecto.
+                </p>
+
+                <p>
+                  Antes de comenzar, conversamos contigo sobre la idea,
+                  definimos lo que incluirá la página y acordamos el precio
+                  final desde un principio. También podemos organizar los pagos
+                  progresivamente, según las etapas del desarrollo.
+                </p>
+
+                <p>
+                  Durante el proceso te compartimos avances para que puedas
+                  revisar el resultado, indicarnos qué deseas modificar y
+                  solicitar ajustes antes de finalizar el proyecto.
+                </p>
+              </section>
+
+              <section class="web-block web-block--card">
+                <h2>Alcance del servicio</h2>
+
+                <p>
+                  Actualmente desarrollamos páginas web que presentan y muestran
+                  información, contenido y funcionalidades compatibles con
+                  nuestras herramientas de desarrollo.
+                </p>
+
+                <p>
+                  Por el momento no realizamos páginas que recopilen o almacenen
+                  datos de usuarios, sistemas de inicio de sesión, encuestas con
+                  almacenamiento de respuestas ni proyectos que requieran bases
+                  de datos o sistemas complejos de gestión.
+                </p>
+              </section>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- INTELIGENCIA ARTIFICIAL -->
+
+    <section class="view" id="ia">
+
+      <div class="page-heading">
+        <p class="eyebrow">NUEVAS TECNOLOGÍAS</p>
+        <h1>INTELIGENCIA ARTIFICIAL</h1>
+        <p>
+          Descubre nuevas posibilidades para optimizar y transformar
+          la manera de trabajar.
+        </p>
+        <button class="back-button" type="button" onclick="showView('home')">
+          ← VOLVER AL INICIO
+        </button>
+      </div>
+
+      <div class="coming-soon ia-coming-soon">
+        <div class="ia-orb">
+          <div class="ia-symbol">✧</div>
+        </div>
+        <h2>PRÓXIMAMENTE</h2>
+        <p>Estamos preparando nuevas soluciones para ti.</p>
+        <div class="ia-loading-line"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+    <p><strong>NOVAT</strong></p>
+    <p>TU FUTURO ESTÁ EN TU MENTE.</p>
+    <p>© 2026 NOVAT. TODOS LOS DERECHOS RESERVADOS.</p>
+  </footer>
+
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+    const views = [
+      'home',
+      'nfc',
+      'qr',
+      'web',
+      'ia'
+    ];
+
+    const header = document.getElementById('siteHeader');
+    const menuToggle = document.querySelector('.menu-toggle');
+    const mainNav = document.getElementById('mainNav');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function updateNav(viewName) {
+      document.querySelectorAll('#mainNav button[data-view]').forEach(button => {
+        const isActive = button.dataset.view === viewName;
+        button.classList.toggle('is-active', isActive);
+        if (isActive) {
+          button.setAttribute('aria-current', 'page');
+        } else {
+          button.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    function renderView(viewName) {
+      if (!views.includes(viewName)) {
+        viewName = 'home';
+      }
+
+      document.querySelectorAll('.view').forEach(view => {
+        view.classList.remove('active');
+      });
+
+      const selectedView = document.getElementById(viewName);
+
+      if (selectedView) {
+        selectedView.classList.add('active');
+      }
+
+      updateNav(viewName);
+
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReducedMotion ? 'auto' : 'smooth'
+      });
+
+      closeMenu();
+    }
+
+    function showView(viewName) {
+      if (!views.includes(viewName)) {
+        viewName = 'home';
+      }
+
+      const currentView = window.location.hash.replace('#', '') || 'home';
+
+      renderView(viewName);
+
+      if (currentView !== viewName) {
+        history.pushState(
+          { view: viewName },
+          '',
+          '#' + viewName
+        );
+      }
+    }
+
+    function toggleMenu() {
+      const isOpen = mainNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+    }
+
+    function closeMenu() {
+      mainNav.classList.remove('open');
+      if (menuToggle) {
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Abrir menú');
+      }
+    }
+
+    function syncFromLocation() {
+      const viewName = window.location.hash.replace('#', '') || 'home';
+      renderView(viewName);
+    }
+
+    function updateHeader() {
+      header.classList.toggle('is-scrolled', window.scrollY > 8);
+    }
+
+    window.addEventListener('popstate', syncFromLocation);
+    window.addEventListener('hashchange', syncFromLocation);
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 880) {
+        closeMenu();
+      }
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        closeMenu();
+      }
+    });
+
+    document.addEventListener('click', event => {
+      if (mainNav.classList.contains('open') && !event.target.closest('header')) {
+        closeMenu();
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      syncFromLocation();
+      updateHeader();
+    });
+  </script>
+
 </body>
 </html>
