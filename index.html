@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wikipedia - La enciclopedia libre</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 35px 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #202122;
+    background: #fff;
+}
+
+main {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.logo img {
+    width: 120px;
+    height: auto;
+}
+
+.logo h1 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 30px;
+    margin: 5px 0;
+}
+
+.logo p {
+    margin: 0;
+    color: #54595d;
+    font-family: Georgia, serif;
+}
+
+.languages {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: repeat(3, 75px);
+    align-items: center;
+    justify-items: center;
+    max-width: 650px;
+    margin: auto;
+    position: relative;
+}
+
+.language {
+    text-decoration: none;
+    text-align: center;
+    padding: 10px;
+    min-width: 150px;
+    color: #36c;
+}
+
+.language:hover {
+    background: #f8f9fa;
+}
+
+.language strong {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.language small {
+    color: #54595d;
+    font-size: 12px;
+}
+
+.es { grid-column: 1; grid-row: 2; }
+.en { grid-column: 3; grid-row: 2; }
+.ja { grid-column: 2; grid-row: 1; }
+.de { grid-column: 1; grid-row: 1; }
+.ru { grid-column: 3; grid-row: 1; }
+.fr { grid-column: 1; grid-row: 3; }
+.zh { grid-column: 3; grid-row: 3; }
+.it { grid-column: 2; grid-row: 3; }
+.fa { grid-column: 2; grid-row: 1; transform: translateY(55px); }
+.pl { grid-column: 2; grid-row: 2; transform: translateY(55px); }
+
+.search {
+    max-width: 450px;
+    margin: 40px auto;
+    display: flex;
+    height: 45px;
+}
+
+.search input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #a2a9b1;
+    padding: 10px;
+    font-size: 15px;
+}
+
+.search button {
+    border: none;
+    background: #36c;
+    color: white;
+    padding: 0 22px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.search button:hover {
+    background: #233566;
+}
+
+.more {
+    text-align: center;
+    color: #54595d;
+    margin-top: 35px;
+}
+
+.more a {
+    color: #36c;
+    text-decoration: none;
+}
+
+footer {
+    border-top: 1px solid #c8ccd1;
+    margin-top: 50px;
+    padding-top: 20px;
+    text-align: center;
+    color: #54595d;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    body {
+        padding: 25px 10px;
+    }
+
+    .languages {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+        gap: 8px;
+    }
+
+    .language {
+        grid-column: auto;
+        grid-row: auto;
+        transform: none;
+        min-width: 0;
+    }
+
+    .search {
+        margin-top: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header class="logo">
+    <img src="https://www.wikipedia.org/portal/wikipedia.org/assets/img/Wikipedia-logo-v2.png"
+         alt="Wikipedia">
+    <h1>Wikipedia</h1>
+    <p>La enciclopedia libre</p>
+</header>
+
+<nav class="languages" aria-label="Idiomas principales">
+
+<a class="language es" href="https://es.wikipedia.org/">
+    <strong>Español</strong>
+    <small>2.155.000+ artículos</small>
+</a>
+
+<a class="language en" href="https://en.wikipedia.org/">
+    <strong>English</strong>
+    <small>7,275,000+ articles</small>
+</a>
+
+<a class="language ja" href="https://ja.wikipedia.org/">
+    <strong>日本語</strong>
+    <small>1,532,000+ 記事</small>
+</a>
+
+<a class="language de" href="https://de.wikipedia.org/">
+    <strong>Deutsch</strong>
+    <small>3.171.000+ Artikel</small>
+</a>
+
+<a class="language ru" href="https://ru.wikipedia.org/">
+    <strong>Русский</strong>
+    <small>2 134 000+ статей</small>
+</a>
+
+<a class="language fr" href="https://fr.wikipedia.org/">
+    <strong>Français</strong>
+    <small>2 793 000+ articles</small>
+</a>
+
+<a class="language zh" href="https://zh.wikipedia.org/">
+    <strong>中文</strong>
+    <small>1,569,000+ 条目</small>
+</a>
+
+<a class="language it" href="https://it.wikipedia.org/">
+    <strong>Italiano</strong>
+    <small>1.999.000+ voci</small>
+</a>
+
+<a class="language fa" href="https://fa.wikipedia.org/">
+    <strong>فارسی</strong>
+    <small>۱٬۱۲۲٬۰۰۰+ مقاله</small>
+</a>
+
+<a class="language pl" href="https://pl.wikipedia.org/">
+    <strong>Polski</strong>
+    <small>1 717 000+ haseł</small>
+</a>
+
+</nav>
+
+<form class="search" action="https://www.wikipedia.org/search-redirect.php">
+    <input type="hidden" name="family" value="wikipedia">
+    <input type="search" name="search" placeholder="Buscar en Wikipedia..." required>
+    <button type="submit">Buscar</button>
+</form>
+
+<div class="more">
+    <p>Wikipedia está disponible en cientos de idiomas.</p>
+    <a href="https://www.wikipedia.org/">Explorar todos los idiomas</a>
+</div>
+
+<footer>
+    Wikipedia es una enciclopedia libre creada por voluntarios.
+    <br><br>
+    Wikimedia Foundation
+</footer>
+
+</main>
+</body>
+</html>
